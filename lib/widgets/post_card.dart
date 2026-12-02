@@ -1,39 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pascua_mobprog/constants.dart';
-import 'package:pascua_mobprog/widgets/custome_button.dart';
 import 'custom_text.dart';
 import 'post_image.dart';
 
-class NewsfeedCard extends StatefulWidget {
+class PostCard extends StatefulWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final bool hasImage;
-  final bool hasPlaceholder;
-  final String? postImage;
-  final String? avatarImage;
+  final String postImage;
+  final String avatarImage;
   final bool isNetworkImage;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
     this.numOfLikes = 0,
     this.hasImage = false,
-    this.hasPlaceholder = false,
-    this.postImage,
-    this.avatarImage,
+    this.postImage = '',
+    this.avatarImage = '',
     this.isNetworkImage = false,
   });
 
   @override
-  State<NewsfeedCard> createState() => _NewsfeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsfeedCardState extends State<NewsfeedCard> {
+class _PostCardState extends State<PostCard> {
   late int _likesCount;
   bool _isLiked = false;
 
@@ -51,13 +48,13 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
   }
 
   Widget _buildAvatar({double radius = 18}) {
-    if (widget.avatarImage != null && widget.avatarImage!.isNotEmpty) {
+    if (widget.avatarImage.isNotEmpty) {
       return CircleAvatar(
         radius: ScreenUtil().setSp(radius),
         backgroundColor: fbLightPrimary,
         backgroundImage: widget.isNetworkImage
-            ? NetworkImage(widget.avatarImage!) as ImageProvider
-            : AssetImage(widget.avatarImage!),
+            ? NetworkImage(widget.avatarImage) as ImageProvider
+            : AssetImage(widget.avatarImage),
       );
     }
     return CircleAvatar(
@@ -65,8 +62,30 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
       backgroundColor: fbPrimary,
       child: Icon(
         Icons.person,
-        color: fbTextColorWhite,
+        color: Colors.white,
         size: ScreenUtil().setSp(radius),
+      ),
+    );
+  }
+
+  Widget _buildActionButton({
+    required IconData icon,
+    required String label,
+    Color iconColor = fbDarkPrimary,
+    Color textColor = fbDarkPrimary,
+    required VoidCallback onPressed,
+  }) {
+    return TextButton.icon(
+      onPressed: onPressed,
+      icon: Icon(
+        icon,
+        color: iconColor,
+        size: ScreenUtil().setSp(18),
+      ),
+      label: CustomText(
+        text: label,
+        fontSize: ScreenUtil().setSp(12),
+        color: textColor,
       ),
     );
   }
@@ -128,36 +147,28 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
-            // Enhancement 1: Support Placeholder, Image, or None
-            if (widget.hasPlaceholder) ...[
-              SizedBox(height: ScreenUtil().setHeight(8)),
-              SizedBox(
-                height: ScreenUtil().setHeight(200),
-                width: double.infinity,
-                child: const Placeholder(),
-              ),
-            ] else if (widget.hasImage)
+            if (widget.hasImage && widget.postImage.isNotEmpty)
               PostImage(
-                imagePath: widget.postImage ?? 'assets/images/iron_man.jpg',
+                imagePath: widget.postImage,
                 isNetwork: widget.isNetworkImage,
               ),
             Divider(color: Colors.grey[300]),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                CustomActionButton(
+                _buildActionButton(
                   icon: Icons.thumb_up,
                   label: '$_likesCount',
                   iconColor: _isLiked ? fbPrimary : fbDarkPrimary,
                   textColor: _isLiked ? fbPrimary : fbDarkPrimary,
                   onPressed: _toggleLike,
                 ),
-                CustomActionButton(
+                _buildActionButton(
                   icon: Icons.comment,
                   label: 'Comment',
                   onPressed: () {},
                 ),
-                CustomActionButton(
+                _buildActionButton(
                   icon: Icons.redo,
                   label: 'Share',
                   onPressed: () {},

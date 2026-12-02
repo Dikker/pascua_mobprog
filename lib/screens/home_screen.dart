@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pascua_mobprog/constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 import '../widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,24 +17,16 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  // Enhancement 2 & 4: Dynamic AppBar title & custom App Name placeholder
-  final List<String> _appBarTitles = [
-    'BenStagram',
-    'Notifications',
-    'Profile',
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: fbTextColorWhite,
-        shadowColor: fbDarkPrimary,
+        shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: _appBarTitles[_selectedIndex],
+          text: _selectedIndex == 2 ? 'Benedict Pascua' : 'BenStagram',
           fontSize: ScreenUtil().setSp(25),
-          color: _selectedIndex == 0 ? fbPrimary : fbDarkPrimary,
+          color: fbPrimary,
           fontFamily: 'Klavika',
           fontWeight: FontWeight.w700,
         ),
@@ -43,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
-          Center(child: Text('Profile Screen Placeholder')),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -51,9 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         },
       ),
-      // Enhancement 3: Added more BottomNavigationBarItems
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: fbTextColorWhite,
         showUnselectedLabels: false,
         showSelectedLabels: false,
         onTap: _onTappedBar,
@@ -72,7 +63,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
         selectedItemColor: fbPrimary,
-        unselectedItemColor: fbSecondary,
         currentIndex: _selectedIndex,
       ),
     );

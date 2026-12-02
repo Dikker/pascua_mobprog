@@ -1,7 +1,10 @@
 # pascua_mobprog
 
-## Integrating and Making Images Dynamic in `newsfeed_card.dart`
+## Lab Activity 3: discussion
 
-To integrate images into the application, the local image directory (`assets/images/`) was first registered under the `flutter: assets:` section in `pubspec.yaml` so Flutter bundles the image files into the build. Instead of hardcoding an `Image` widget directly inside the card layout, a dedicated and reusable `PostImage` stateless widget was created in `post_image.dart`. This widget accepts `imagePath` and `isNetwork` parameters, utilizing `ClipRRect`, `BoxFit.cover`, and responsive `ScreenUtil` dimensions to dynamically render either `Image.asset` for local files or `Image.network` for online URLs.
+**How widgets were integrated across screens:**
+Custom reusable widgets such as `PostCard` (formerly `NewsfeedCard`), `CustomInfo` (formerly `NotificationWidget`), `CustomButton`, and `CustomText` were imported into `ProfileScreen`, `NewsfeedScreen`, and `NotificationScreen`. By passing parameters like `userName`, `postContent`, `avatarImage`, and `isNetworkImage`, the same widget layouts were reused across the Newsfeed, Notifications, and Profile tabs without duplicating UI code.
 
-To make each post in `NewsfeedCard` dynamic, the widget was parameterized with optional constructor properties including `hasImage`, `postImage`, and `isNetworkImage`. Inside the `build` method of `newsfeed_card.dart`, a conditional `if (widget.hasImage)` statement dynamically renders the `PostImage` widget using the specific file path or URL passed down from `NewsfeedScreen`. This approach allows each post card to display a unique image when available, while completely omitting the image area for text-only posts without leaving empty space.
+**Challenges encountered and how they were addressed:**
+1. **Scrolling inside `TabBarView`:** Placing a `TabBarView` inside a `SingleChildScrollView` requires giving the `TabBarView` a bounded height using a `SizedBox` and setting `primary: false` on `GridView.count` to prevent unbounded height and scroll conflicts.
+2. **Handling empty vs. asset/network images:** Added conditional checks in the avatar helper method so that when `avatarImage` is empty, it safely falls back to a default `Icon(Icons.person)` instead of throwing an image loading error.

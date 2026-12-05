@@ -12,25 +12,24 @@ class NotificationScreen extends StatefulWidget {
 class _NotificationScreenState extends State<NotificationScreen> {
   final notifications = [
     {
-      'name': 'Captain America',
-      'post': 'Language Tony!',
-      'description': 'Liked your photo (Network Image)',
-      'avatarImage': 'https://api.dicebear.com/9.x/avataaars/png?seed=User1',
+      'name': 'Benedict Pascua',
+      'post': 'Flutter Activity 4A',
+      'description': 'Liked your post',
+      'date': 'December 5, 2026',
+      'numOfLikes': 2000,
+      'imageUrl': 'https://picsum.photos/seed/notif1/600/400',
+      'avatarImage': 'assets/images/Pascua_Avatar.jpg',
       'isNetworkImage': true,
     },
     {
-      'name': 'Spider-Man',
-      'post': 'Mr. Stark notice me!',
-      'description': 'Commented on your post (Asset Image)',
-      'avatarImage': 'assets/images/iron_man.jpg',
-      'isNetworkImage': false,
-    },
-    {
-      'name': 'Victor Von Doom',
-      'post': 'I... Am... Doom!',
-      'description': 'Shared your post (Empty Fallback)',
+      'name': 'Test User',
+      'post': 'Test Post',
+      'description': 'Description',
+      'date': 'December 2024',
+      'numOfLikes': 15,
+      'imageUrl': '',
       'avatarImage': '',
-      'isNetworkImage': false,
+      'isNetworkImage': true,
     },
   ];
 
@@ -48,7 +47,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
             name: item['name'] as String,
             post: item['post'] as String,
             description: item['description'] as String,
-            avatarImage: item['avatarImage'] as String,
+            date: item['date'] as String,
+            numOfLikes: item['numOfLikes'] as int,
+            imageUrl: item['imageUrl'] as String,
+            avatarImage: item['avatarImage'] as String?,
             isNetworkImage: item['isNetworkImage'] as bool,
           );
         },

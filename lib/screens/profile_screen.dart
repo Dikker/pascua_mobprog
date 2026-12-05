@@ -47,8 +47,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         CircleAvatar(
                           radius: ScreenUtil().setWidth(50),
-                          backgroundImage: const NetworkImage(
-                            'https://api.dicebear.com/9.x/avataaars/png?seed=Benedict',
+                          backgroundImage: const AssetImage(
+                            'assets/images/Pascua_Avatar.jpg',
                           ),
                         ),
                         Positioned(
@@ -187,8 +187,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           postContent: 'Building mobile apps in Flutter for Mobile Programming!',
           date: 'Today at 10:30 AM',
           numOfLikes: 120,
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Benedict',
-          isNetworkImage: true,
+          avatarImage: 'assets/images/Pascua_Avatar.jpg',
+          isNetworkImage: false,
         ),
         PostCard(
           userName: 'Benedict Pascua',
@@ -197,8 +197,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           numOfLikes: 85,
           hasImage: true,
           postImage: 'https://picsum.photos/seed/coding_setup/600/400',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Benedict',
-          isNetworkImage: true,
+          avatarImage: 'assets/images/Pascua_Avatar.jpg',
+          isNetworkImage: false,
         ),
         PostCard(
           userName: 'Benedict Pascua',
@@ -219,22 +219,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
           name: 'Education',
           post: 'BSIT - Mobile and Web Applications',
           description: 'Studying at National University - Manila',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Benedict',
-          isNetworkImage: true,
+          avatarImage: 'assets/images/Pascua_Avatar.jpg',
+          isNetworkImage: false,
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Skills & Interests',
           post: 'Mobile & Web Development',
           description: 'Flutter, Dart, React, and full-stack web apps',
-          avatarImage: 'https://api.dicebear.com/9.x/avataaars/png?seed=Benedict',
-          isNetworkImage: true,
+          avatarImage: 'assets/images/Pascua_Avatar.jpg',
+          isNetworkImage: false,
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Sports & Hobbies',
           post: 'Taekwondo Blackbelt',
           description: 'Philippine Taekwondo Association member & gamer',
-          avatarImage: '',
-          isNetworkImage: false,
+          atProfiles: true,
         ),
       ],
     );
